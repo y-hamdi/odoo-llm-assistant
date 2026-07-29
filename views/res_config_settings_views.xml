@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_llm" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.llm</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="LLM Assistant" name="llm_assistant">
+                    <block title="Provider Configuration">
+                        <setting string="LLM Provider" help="Which AI service powers the assistant">
+                            <field name="llm_provider"/>
+                        </setting>
+                        <setting string="API Key" help="Secret key from your provider's console">
+                            <field name="llm_api_key" password="True"/>
+                        </setting>
+                        <setting string="Model" help="Exact model identifier">
+                            <field name="llm_model"/>
+                        </setting>
+                        <setting string="Endpoint" help="Only for local or self-hosted models">
+                            <field name="llm_endpoint"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="llm_assistant.SystrayItem">
+        <div class="o_llm_systray">
+            <button class="btn btn-link o-dropdown-toggler" t-on-click="toggle"
+                    title="AI Assistant">
+                <i class="fa fa-magic fa-lg"/>
+            </button>
+            <ChatWindow t-if="state.open" onClose="() => this.toggle()"/>
+        </div>
+    </t>
+</templates>

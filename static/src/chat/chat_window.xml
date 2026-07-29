@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="llm_assistant.ChatWindow">
+        <div class="o_llm_chat_window shadow">
+            <div class="o_llm_chat_header d-flex justify-content-between align-items-center p-2">
+                <b><i class="fa fa-magic me-2"/>AI Assistant</b>
+                <button class="btn btn-sm btn-link" t-on-click="props.onClose">
+                    <i class="fa fa-times"/>
+                </button>
+            </div>
+            <div class="o_llm_chat_messages p-2" t-ref="scroll">
+                <t t-if="!state.messages.length">
+                    <div class="text-muted text-center mt-4">
+                        Ask me anything about your work in Odoo.
+                    </div>
+                </t>
+                <t t-foreach="state.messages" t-as="msg" t-key="msg_index">
+                    <div t-attf-class="o_llm_msg o_llm_msg_{{msg.role}} mb-2 p-2 rounded">
+                        <t t-esc="msg.content"/>
+                    </div>
+                </t>
+                <div t-if="state.loading" class="text-muted small">
+                    <i class="fa fa-spinner fa-spin me-1"/>Thinking…
+                </div>
+            </div>
+            <div class="o_llm_chat_input d-flex p-2">
+                <textarea class="form-control me-2" rows="1"
+                          t-ref="input"
+                          t-model="state.input"
+                          t-on-keydown="onKeydown"
+                          placeholder="Type a message…"/>
+                <button class="btn btn-primary" t-on-click="send"
+                        t-att-disabled="state.loading">
+                    <i class="fa fa-paper-plane"/>
+                </button>
+            </div>
+        </div>
+    </t>
+</templates>
